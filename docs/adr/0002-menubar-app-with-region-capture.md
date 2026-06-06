@@ -1,0 +1,3 @@
+# Menu Bar App with Region Capture
+
+The app lives in the macOS menu bar and does not show a main window on launch. The primary input method is region selection: the user clicks the menu bar icon, selects "Capture Region," the app hides all UI and presents a crosshair overlay for rectangle selection. We rejected a persistent floating window because it clutters the desktop; rejected global hotkeys because they require accessibility permissions and conflict with other apps; rejected full-screen capture because text OCR almost always targets a specific region. Drag-and-drop onto the Reading window is retained as a secondary input path.

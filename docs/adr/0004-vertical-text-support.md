@@ -1,0 +1,3 @@
+# Vertical Text (Tategaki) Support
+
+The app supports both horizontal (yokogaki) and vertical (tategaki) Japanese text. Orientation defaults to horizontal; the user can toggle it in the Reading window if PaddleOCR misdetects. Vertical Japanese renders with CSS `writing-mode: vertical-rl` and furigana to the right of each character; Romaji renders horizontally beneath each column rather than rotated, prioritizing readability over typographic authenticity. We rejected auto-detection as the sole source of truth because mixed-orientation pages (e.g., manga) are common and OCR confidence on orientation is unreliable.

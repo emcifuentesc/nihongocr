@@ -1,0 +1,3 @@
+# Python Sidecar via stdin/stdout with Background Warmup
+
+The OCR pipeline requires Python libraries (PaddleOCR, Sudachi, pykakasi) that have no Rust equivalents. We bundle Python as a Tauri sidecar and communicate via newline-delimited JSON over stdin/stdout. A file-path protocol avoids serialization overhead: Tauri writes images to temp files and sends the path to the sidecar. The sidecar loads OCR models in a background thread at startup, with a splash screen blocking interaction until ready. We rejected spawning Python per-request because model load time is prohibitive; rejected HTTP to avoid port management and firewall prompts; rejected PyO3 because it complicates distribution without eliminating the Python dependency.

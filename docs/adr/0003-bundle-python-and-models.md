@@ -1,0 +1,3 @@
+# Bundle Python Runtime and All Models
+
+The app bundles a frozen Python binary (via PyInstaller or equivalent) containing PaddleOCR, Sudachi, pykakasi, and all required neural network models. This produces a 300–500 MB macOS app but guarantees fully offline operation with zero setup. We rejected downloading models on first run because it introduces a network dependency and complicates error handling; rejected requiring system Python because it creates a fragile, version-sensitive installation experience. App size is acceptable for a specialized utility where reliability matters more than bandwidth.
